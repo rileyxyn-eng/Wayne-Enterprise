@@ -5,46 +5,48 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Wayne Dashboard</title>
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=DM+Sans:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=DM+Serif+Display&display=swap');
 
 *{margin:0;padding:0;box-sizing:border-box}
 
 :root{
   --bg:#000000;
-  --bg2:#0a0a0a;
-  --card:#111111;
-  --card-hover:#181818;
-  --card-border:rgba(255,255,255,0.07);
+  --bg2:#060606;
+  --card:#0d0d0d;
+  --card-hover:#141414;
+  --card-border:rgba(255,255,255,0.06);
   --card-border-hover:rgba(255,255,255,0.12);
-  --text:#e8e8f0;
-  --text-dim:rgba(232,232,240,0.55);
-  --text-faint:rgba(232,232,240,0.3);
+  --text:#eeeef2;
+  --text-dim:rgba(238,238,242,0.5);
+  --text-faint:rgba(238,238,242,0.25);
   --purple:#7c5cfc;
-  --purple-hover:#9478ff;
-  --purple-dim:rgba(124,92,252,0.15);
-  --purple-glow:rgba(124,92,252,0.08);
+  --purple2:#a78bfa;
+  --purple-dim:rgba(124,92,252,0.12);
+  --purple-glow:rgba(124,92,252,0.06);
   --green:#34d399;
-  --green-dim:rgba(52,211,153,0.12);
+  --green-dim:rgba(52,211,153,0.1);
   --red:#f87171;
-  --red-dim:rgba(248,113,113,0.1);
+  --red-dim:rgba(248,113,113,0.08);
   --orange:#fbbf24;
-  --orange-dim:rgba(251,191,36,0.1);
+  --orange-dim:rgba(251,191,36,0.08);
   --cyan:#22d3ee;
-  --r:16px;
+  --cyan-dim:rgba(34,211,238,0.1);
+  --r:18px;
 }
 
 html{scroll-behavior:smooth}
 body{
   background:var(--bg);
   color:var(--text);
-  font-family:'Inter',sans-serif;
+  font-family:'Inter',-apple-system,sans-serif;
   min-height:100vh;
   display:flex;
+  -webkit-font-smoothing:antialiased;
 }
 
 /* ═══ SIDEBAR ═══ */
 .sidebar{
-  width:70px;
+  width:64px;
   min-height:100vh;
   background:var(--bg2);
   border-right:1px solid var(--card-border);
@@ -57,95 +59,88 @@ body{
   z-index:100;
 }
 .sidebar-logo{
-  width:38px;height:38px;
-  background:linear-gradient(135deg,var(--purple),#a78bfa);
-  border-radius:12px;
+  width:40px;height:40px;
+  background:linear-gradient(135deg,var(--purple),var(--purple2));
+  border-radius:13px;
   display:flex;align-items:center;justify-content:center;
-  font-weight:800;font-size:16px;color:#fff;
-  margin-bottom:32px;
+  font-weight:800;font-size:17px;color:#fff;
+  box-shadow:0 4px 20px rgba(124,92,252,0.3);
+  position:relative;
 }
-.sidebar-nav{display:flex;flex-direction:column;gap:8px;flex:1;}
-.sidebar-icon{
-  width:42px;height:42px;
-  border-radius:12px;
-  display:flex;align-items:center;justify-content:center;
-  color:var(--text-dim);
-  cursor:default;
-  transition:all 0.2s;
+.sidebar-logo::after{
+  content:'';position:absolute;inset:-3px;
+  border-radius:16px;
+  background:linear-gradient(135deg,var(--purple),var(--purple2));
+  opacity:0.15;z-index:-1;
+  animation:logoPulse 3s ease-in-out infinite;
 }
-.sidebar-icon.active{
-  background:var(--purple-dim);
-  color:var(--purple);
-}
-.sidebar-icon svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;}
+@keyframes logoPulse{0%,100%{opacity:0.1;transform:scale(1)}50%{opacity:0.25;transform:scale(1.08)}}
 
-/* ═══ MAIN CONTENT ═══ */
+/* ═══ MAIN ═══ */
 .main{
   flex:1;
-  margin-left:70px;
-  padding:24px 32px 60px;
-  max-width:1340px;
+  margin-left:64px;
+  padding:28px 36px 60px;
+  max-width:1360px;
 }
 
-/* ═══ TOP NAV ═══ */
-.topnav{
+/* ═══ TOP BAR ═══ */
+.topbar{
   display:flex;
   align-items:center;
   justify-content:space-between;
-  margin-bottom:28px;
+  margin-bottom:32px;
 }
-.topnav-left{display:flex;align-items:center;gap:16px;}
-.topnav-title{font-size:22px;font-weight:700;letter-spacing:-0.3px;}
-.topnav-pills{display:flex;gap:4px;background:var(--card);border-radius:12px;padding:4px;}
-.topnav-pill{
-  padding:8px 18px;
+.topbar-left{display:flex;align-items:center;gap:12px;}
+.topbar-live{
+  display:flex;align-items:center;gap:6px;
+  padding:6px 14px;
+  background:var(--green-dim);
+  border:1px solid rgba(52,211,153,0.15);
   border-radius:10px;
-  font-size:13px;
-  font-weight:500;
-  color:var(--text-dim);
-  cursor:default;
-  transition:all 0.2s;
+  font-size:11px;font-weight:600;color:var(--green);
 }
-.topnav-pill.active{
-  background:var(--purple);
-  color:#fff;
+.live-dot{
+  width:6px;height:6px;border-radius:50%;
+  background:var(--green);
+  animation:pulse 2s ease-in-out infinite;
 }
-.topnav-right{display:flex;align-items:center;gap:14px;}
-.topnav-date{
+@keyframes pulse{0%,100%{opacity:1;box-shadow:0 0 0 0 rgba(52,211,153,0.4)}50%{opacity:0.7;box-shadow:0 0 0 6px rgba(52,211,153,0)}}
+.topbar-date{
   padding:6px 14px;
   background:var(--card);
   border:1px solid var(--card-border);
   border-radius:10px;
-  font-size:12px;
-  color:var(--text-dim);
-}
-.topnav-avatar{
-  width:36px;height:36px;
-  background:linear-gradient(135deg,var(--purple),#a78bfa);
-  border-radius:12px;
-  display:flex;align-items:center;justify-content:center;
-  font-weight:700;font-size:14px;color:#fff;
+  font-size:11px;color:var(--text-dim);
+  font-weight:500;
 }
 
-/* ═══ HERO HEADER ═══ */
-.hero{
-  margin-bottom:28px;
+/* ═══ HERO ═══ */
+.hero{margin-bottom:36px;position:relative;}
+.hero h1{
+  font-family:'DM Serif Display',serif;
+  font-size:38px;
+  font-weight:400;
+  letter-spacing:-0.5px;
+  margin-bottom:6px;
+  background:linear-gradient(135deg,var(--text) 0%,var(--purple2) 100%);
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
 }
-.hero h1{font-size:26px;font-weight:700;letter-spacing:-0.5px;margin-bottom:4px;}
-.hero p{font-size:13px;color:var(--text-dim);}
+.hero p{font-size:13px;color:var(--text-dim);font-weight:400;}
+.hero-glow{
+  position:absolute;top:-60px;left:-40px;
+  width:300px;height:200px;
+  background:radial-gradient(ellipse,rgba(124,92,252,0.06) 0%,transparent 70%);
+  pointer-events:none;z-index:-1;
+}
 
-/* ═══ GRID SYSTEM ═══ */
-.grid{
-  display:grid;
-  gap:16px;
-  margin-bottom:20px;
-}
+/* ═══ GRID ═══ */
+.grid{display:grid;gap:14px;margin-bottom:18px;}
 .g2{grid-template-columns:1fr 1fr;}
 .g3{grid-template-columns:1fr 1fr 1fr;}
 .g4{grid-template-columns:1fr 1fr 1fr 1fr;}
 .g23{grid-template-columns:2fr 1fr;}
-.g32{grid-template-columns:1fr 2fr;}
-.g132{grid-template-columns:1fr 1.3fr 0.7fr;}
 .g-wide{grid-column:span 2;}
 
 /* ═══ CARDS ═══ */
@@ -154,215 +149,207 @@ body{
   border:1px solid var(--card-border);
   border-radius:var(--r);
   padding:22px;
-  transition:all 0.25s;
+  transition:all 0.3s cubic-bezier(0.4,0,0.2,1);
+  position:relative;
+  overflow:hidden;
+}
+.card::before{
+  content:'';position:absolute;inset:0;
+  border-radius:var(--r);
+  background:radial-gradient(ellipse at 50% 0%,rgba(124,92,252,0.04),transparent 70%);
+  opacity:0;transition:opacity 0.3s;
+  pointer-events:none;
 }
 .card:hover{
   border-color:var(--card-border-hover);
   background:var(--card-hover);
+  transform:translateY(-2px);
+  box-shadow:0 8px 32px rgba(0,0,0,0.4);
 }
-.card-purple{
-  background:linear-gradient(135deg,rgba(124,92,252,0.12),rgba(124,92,252,0.04));
-  border-color:rgba(124,92,252,0.15);
+.card:hover::before{opacity:1;}
+
+.card-glow{
+  border-color:rgba(124,92,252,0.12);
+  background:linear-gradient(135deg,rgba(124,92,252,0.08),rgba(124,92,252,0.02));
+}
+.card-glow::before{
+  background:radial-gradient(ellipse at 50% 0%,rgba(124,92,252,0.08),transparent 70%);
 }
 
-/* ═══ STAT CARDS ═══ */
+/* ═══ STAT ═══ */
 .stat-label{
-  font-size:12px;
-  color:var(--text-dim);
-  font-weight:500;
-  margin-bottom:8px;
+  font-size:11.5px;color:var(--text-dim);font-weight:500;
+  margin-bottom:10px;text-transform:uppercase;letter-spacing:0.5px;
 }
 .stat-value{
-  font-size:30px;
-  font-weight:700;
-  letter-spacing:-0.5px;
-  margin-bottom:6px;
-  line-height:1.1;
+  font-family:'DM Serif Display',serif;
+  font-size:32px;font-weight:400;
+  letter-spacing:-0.5px;margin-bottom:6px;line-height:1;
 }
-.stat-sub{
-  font-size:11.5px;
-  color:var(--text-faint);
-  line-height:1.5;
-}
+.stat-sub{font-size:11px;color:var(--text-faint);line-height:1.6;}
 .stat-sub strong{color:var(--text-dim);}
 
 /* ═══ BADGES ═══ */
 .badge{
-  display:inline-flex;
-  align-items:center;
-  gap:4px;
-  padding:4px 10px;
-  border-radius:8px;
-  font-size:11px;
-  font-weight:600;
-  margin-top:8px;
+  display:inline-flex;align-items:center;gap:4px;
+  padding:4px 10px;border-radius:8px;
+  font-size:10px;font-weight:600;margin-top:10px;
+  text-transform:uppercase;letter-spacing:0.3px;
 }
 .b-up{background:var(--green-dim);color:var(--green);}
 .b-dn{background:var(--red-dim);color:var(--red);}
 .b-fl{background:var(--purple-dim);color:var(--purple);}
 .b-warn{background:var(--orange-dim);color:var(--orange);}
+.b-cyan{background:var(--cyan-dim);color:var(--cyan);}
 
 /* ═══ SPARKLINES ═══ */
-.spark{
-  display:flex;
-  align-items:flex-end;
-  gap:3px;
-  height:36px;
-  margin:10px 0 4px;
-}
-.sb{
-  flex:1;
-  border-radius:4px;
-  min-width:6px;
-  animation:sparkGrow 0.8s ease-out;
-  transform-origin:bottom;
-}
+.spark{display:flex;align-items:flex-end;gap:3px;height:38px;margin:12px 0 4px;}
+.sb{flex:1;border-radius:4px;min-width:5px;animation:sparkGrow 0.8s ease-out;transform-origin:bottom;}
 @keyframes sparkGrow{from{transform:scaleY(0)}to{transform:scaleY(1)}}
 
-/* ═══ SECTION DIVIDERS ═══ */
-.section{
-  display:flex;
-  align-items:center;
-  gap:14px;
-  margin:32px 0 16px;
-}
+/* ═══ SECTION ═══ */
+.section{display:flex;align-items:center;gap:14px;margin:36px 0 16px;}
 .section-label{
-  font-size:13px;
-  font-weight:600;
-  color:var(--text-dim);
-  text-transform:uppercase;
-  letter-spacing:1.5px;
-  white-space:nowrap;
+  font-size:11px;font-weight:700;color:var(--text-faint);
+  text-transform:uppercase;letter-spacing:2px;white-space:nowrap;
 }
-.section-line{flex:1;height:1px;background:var(--card-border);}
+.section-line{flex:1;height:1px;background:linear-gradient(90deg,var(--card-border),transparent);}
 
-/* ═══ CHART CARDS ═══ */
+/* ═══ CHART ═══ */
 .chart-card{padding:22px 22px 16px;}
 .chart-header{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:14px;}
 .chart-title{font-size:14px;font-weight:600;margin-bottom:2px;}
-.chart-label{font-size:11px;color:var(--text-faint);font-weight:500;}
-.chart-area{height:120px;position:relative;}
-.chart-grid{stroke:rgba(255,255,255,0.04);stroke-width:1;}
-.chart-labels{display:flex;justify-content:space-between;padding-top:8px;font-size:10px;color:var(--text-faint);}
+.chart-label{font-size:10px;color:var(--text-faint);font-weight:500;}
+.chart-area{height:130px;position:relative;}
+.chart-grid{stroke:rgba(255,255,255,0.03);stroke-width:1;}
+.chart-labels{display:flex;justify-content:space-between;padding-top:8px;font-size:9px;color:var(--text-faint);}
 
 /* ═══ KPI ROW ═══ */
 .kpi-row{display:flex;gap:0;border-top:1px solid var(--card-border);padding-top:14px;margin-top:auto;}
 .kpi{flex:1;text-align:center;}
 .kpi:not(:last-child){border-right:1px solid var(--card-border);}
-.kl{font-size:10px;color:var(--text-faint);text-transform:uppercase;letter-spacing:0.5px;margin-bottom:3px;}
-.kv{font-size:15px;font-weight:700;color:var(--text);}
+.kl{font-size:9px;color:var(--text-faint);text-transform:uppercase;letter-spacing:0.5px;margin-bottom:4px;}
+.kv{font-family:'DM Serif Display',serif;font-size:16px;font-weight:400;color:var(--text);}
 
 /* ═══ TABLE ═══ */
-.tbl{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:10px;}
+.tbl{width:100%;border-collapse:collapse;font-size:12px;margin-top:10px;}
 .tbl thead th{
-  text-align:left;
-  font-weight:600;
-  color:var(--text-dim);
-  font-size:11px;
-  text-transform:uppercase;
-  letter-spacing:0.5px;
-  padding:8px 10px;
-  border-bottom:1px solid var(--card-border);
+  text-align:left;font-weight:600;color:var(--text-faint);
+  font-size:10px;text-transform:uppercase;letter-spacing:0.8px;
+  padding:8px 10px;border-bottom:1px solid var(--card-border);
 }
-.tbl tbody td{
-  padding:10px 10px;
-  border-bottom:1px solid rgba(255,255,255,0.03);
-  color:var(--text-dim);
-}
+.tbl tbody td{padding:10px;border-bottom:1px solid rgba(255,255,255,0.02);color:var(--text-dim);}
 .tbl tbody td.m{color:var(--text);font-weight:500;}
 .tbl tbody td.eu{color:var(--purple);}
 .tbl tbody td.us{color:var(--cyan);}
+.tbl tbody tr:hover td{background:rgba(124,92,252,0.03);}
 
-/* ═══ COT BAR ═══ */
+/* ═══ COT BARS ═══ */
 .cot-bar{display:flex;align-items:center;gap:10px;margin-bottom:12px;}
 .cot-bar-label{width:120px;font-size:11px;color:var(--text-dim);font-weight:500;}
-.cot-bar-track{flex:1;height:20px;background:rgba(255,255,255,0.03);border-radius:6px;overflow:hidden;}
-.cot-bar-fill{height:100%;border-radius:6px;}
-.cot-bar-val{width:80px;text-align:right;font-size:13px;font-weight:700;}
+.cot-bar-track{flex:1;height:20px;background:rgba(255,255,255,0.02);border-radius:6px;overflow:hidden;}
+.cot-bar-fill{height:100%;border-radius:6px;transition:width 1s ease-out;}
+.cot-bar-val{width:82px;text-align:right;font-family:'DM Serif Display',serif;font-size:13px;}
 .cot-bar.head .cot-bar-label{color:var(--text);font-weight:600;}
 .cot-bar.head .cot-bar-track{height:24px;}
-.cot-bar.head .cot-bar-val{font-size:14px;}
+.cot-bar.head .cot-bar-val{font-size:15px;}
 .cot-divider{border:0;border-top:1px solid var(--card-border);margin:14px 0;}
 .cot-sub{font-size:9px;text-transform:uppercase;letter-spacing:1.5px;color:var(--text-faint);margin-bottom:10px;}
 
 /* ═══ INSIGHTS ═══ */
 .ins-item{display:flex;gap:10px;align-items:flex-start;margin-bottom:14px;}
-.ins-dot{width:8px;height:8px;border-radius:50%;margin-top:4px;flex-shrink:0;}
-.ins-text{font-size:12px;color:var(--text-dim);line-height:1.5;}
+.ins-dot{width:7px;height:7px;border-radius:50%;margin-top:5px;flex-shrink:0;}
+.ins-text{font-size:12px;color:var(--text-dim);line-height:1.6;}
 .ins-text strong{color:var(--text);}
 
-/* ═══ METHODOLOGY NOTE ═══ */
+/* ═══ CALENDAR ═══ */
+.cal-item{
+  display:flex;align-items:center;gap:14px;
+  padding:12px 0;
+  border-bottom:1px solid rgba(255,255,255,0.03);
+}
+.cal-item:last-child{border:0;}
+.cal-date{
+  width:44px;height:44px;
+  background:var(--purple-dim);
+  border-radius:12px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  flex-shrink:0;
+}
+.cal-day{font-family:'DM Serif Display',serif;font-size:16px;color:var(--purple);line-height:1;}
+.cal-mon{font-size:8px;color:var(--text-faint);text-transform:uppercase;letter-spacing:1px;margin-top:1px;}
+.cal-info{flex:1;}
+.cal-title{font-size:12px;font-weight:600;margin-bottom:2px;}
+.cal-desc{font-size:10px;color:var(--text-faint);}
+
+
+/* ═══ METHOD NOTE ═══ */
 .method-note{
   padding:16px 20px;
   background:var(--purple-glow);
-  border:1px solid rgba(124,92,252,0.1);
+  border:1px solid rgba(124,92,252,0.08);
   border-radius:var(--r);
-  font-size:11px;
-  color:var(--text-faint);
-  line-height:1.6;
+  font-size:10.5px;color:var(--text-faint);line-height:1.7;
 }
 .method-note strong{color:var(--text-dim);}
 
 /* ═══ FOOTER ═══ */
 .footer{
-  text-align:center;
-  padding:40px 0 24px;
-  color:var(--text-faint);
-  font-size:11px;
+  text-align:center;padding:48px 0 28px;
+  color:var(--text-faint);font-size:10px;
 }
 .footer-brand{
-  font-size:24px;
-  font-weight:800;
-  letter-spacing:-0.5px;
-  background:linear-gradient(135deg,var(--purple),#a78bfa);
-  -webkit-background-clip:text;
-  -webkit-text-fill-color:transparent;
-  margin-bottom:8px;
+  font-family:'DM Serif Display',serif;
+  font-size:28px;
+  background:linear-gradient(135deg,var(--purple),var(--purple2));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  margin-bottom:10px;
 }
 
-/* ═══ FX STRIP ═══ */
-.fx-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:20px;}
 
 /* ═══ ANIMATIONS ═══ */
-.fadein{opacity:0;transform:translateY(18px);transition:opacity 0.5s,transform 0.5s;}
+.fadein{opacity:0;transform:translateY(22px);transition:opacity 0.6s cubic-bezier(0.4,0,0.2,1),transform 0.6s cubic-bezier(0.4,0,0.2,1);}
 .fadein.show{opacity:1;transform:translateY(0);}
+
+@keyframes slideRight{from{width:0}to{width:var(--w)}}
+@keyframes countUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
 
 /* ═══ RESPONSIVE ═══ */
 @media(max-width:900px){
   .sidebar{display:none;}
   .main{margin-left:0;padding:16px;}
-  .g2,.g3,.g4,.g23,.g32,.g132{grid-template-columns:1fr;}
+  .g2,.g3,.g4,.g23{grid-template-columns:1fr;}
   .g-wide{grid-column:span 1;}
-  .fx-strip{grid-template-columns:1fr 1fr;}
 }
 </style>
 </head>
 <body>
 
-<!-- ═══ SIDEBAR ═══ -->
+<!-- SIDEBAR -->
 <aside class="sidebar">
   <div class="sidebar-logo">W</div>
 </aside>
 
-<!-- ═══ MAIN CONTENT ═══ -->
+<!-- MAIN -->
 <div class="main">
 
-<!-- Top Nav -->
-<div class="topnav">
-  <div class="topnav-left"></div>
-  <div class="topnav-right">
-    <div class="topnav-date">Jul 11, 2026</div>
+<!-- Top Bar -->
+<div class="topbar">
+  <div class="topbar-left">
+    <div class="topbar-live"><div class="live-dot"></div>Live</div>
   </div>
+  <div class="topbar-date">Jul 11, 2026</div>
 </div>
 
 <!-- Hero -->
 <div class="hero">
+  <div class="hero-glow"></div>
   <h1>Wayne Dashboard</h1>
-  <p>Eurozone & USD macro tracker with Z-score analysis and CFTC COT positioning</p>
+  <p>Eurozone & USD macro tracker · Z-score analysis · CFTC COT positioning</p>
 </div>
 
 <!-- ═══ FX STRIP ═══ -->
-<div class="fx-strip">
+<div class="grid g4">
   <div class="card fadein">
     <div class="stat-label">EUR/USD</div>
     <div class="stat-value" style="color:var(--purple);">1.1415</div>
@@ -389,44 +376,47 @@ body{
   </div>
 </div>
 
-<!-- ═══ Z-SCORE + SUMMARY ═══ -->
+<!-- ═══ Z-SCORE + PROFILE ═══ -->
 <div class="grid g23">
-  <!-- Z-Score chart -->
-  <div class="card chart-card fadein" style="min-height:220px;">
+  <div class="card chart-card fadein">
     <div class="chart-header">
       <div>
         <div class="chart-title">EUR/USD Z-Score · 200D Rolling</div>
-        <div style="display:flex;align-items:center;gap:8px;margin-top:4px;">
-          <span style="display:inline-flex;align-items:center;gap:4px;font-size:24px;font-weight:700;color:var(--orange);">-1.32</span>
+        <div style="display:flex;align-items:center;gap:8px;margin-top:6px;">
+          <span style="font-family:'DM Serif Display',serif;font-size:28px;color:var(--orange);">-1.32</span>
           <span class="badge b-warn" style="margin:0;">Below Mean</span>
         </div>
       </div>
       <div class="chart-label">52-Week View</div>
     </div>
     <div class="chart-area">
-      <svg viewBox="0 0 500 120" preserveAspectRatio="none" style="width:100%;height:100%;">
+      <svg viewBox="0 0 500 130" preserveAspectRatio="none" style="width:100%;height:100%;">
         <defs>
-          <linearGradient id="zGrad" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="rgba(124,92,252,0.25)"/>
+          <linearGradient id="zG" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="rgba(124,92,252,0.2)"/>
             <stop offset="100%" stop-color="rgba(124,92,252,0)"/>
           </linearGradient>
+          <filter id="glow"><feGaussianBlur stdDeviation="3" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
         </defs>
-        <line x1="0" y1="30" x2="500" y2="30" class="chart-grid"/>
-        <line x1="0" y1="60" x2="500" y2="60" class="chart-grid" style="stroke:rgba(124,92,252,0.12);"/>
-        <line x1="0" y1="90" x2="500" y2="90" class="chart-grid"/>
-        <text x="505" y="33" fill="rgba(255,255,255,0.15)" font-size="8" font-family="Inter">+1.5</text>
-        <text x="505" y="63" fill="rgba(124,92,252,0.3)" font-size="8" font-family="Inter">0</text>
-        <text x="505" y="93" fill="rgba(255,255,255,0.15)" font-size="8" font-family="Inter">-1.5</text>
-        <path d="M0 45 L42 50 L83 40 L125 55 L167 48 L208 52 L250 58 L292 55 L333 65 L375 72 L417 80 L458 85 L500 82"
-          fill="none" stroke="var(--purple)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.9">
-          <animate attributeName="stroke-dasharray" from="600" to="0" dur="2s" fill="freeze"/>
+        <line x1="0" y1="32" x2="500" y2="32" class="chart-grid"/>
+        <line x1="0" y1="65" x2="500" y2="65" class="chart-grid" style="stroke:rgba(124,92,252,0.08);"/>
+        <line x1="0" y1="98" x2="500" y2="98" class="chart-grid"/>
+        <text x="505" y="35" fill="rgba(255,255,255,0.12)" font-size="8" font-family="Inter">+1.5</text>
+        <text x="505" y="68" fill="rgba(124,92,252,0.25)" font-size="8" font-family="Inter">0</text>
+        <text x="505" y="101" fill="rgba(255,255,255,0.12)" font-size="8" font-family="Inter">-1.5</text>
+        <path d="M0 48 L42 52 L83 42 L125 58 L167 50 L208 54 L250 62 L292 58 L333 70 L375 78 L417 86 L458 92 L500 88"
+          fill="none" stroke="var(--purple)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" filter="url(#glow)" opacity="0.85">
+          <animate attributeName="stroke-dasharray" from="700 700" to="0 700" dur="2.5s" fill="freeze"/>
         </path>
-        <path d="M0 45 L42 50 L83 40 L125 55 L167 48 L208 52 L250 58 L292 55 L333 65 L375 72 L417 80 L458 85 L500 82 L500 120 L0 120Z" fill="url(#zGrad)"/>
-        <circle cx="0" cy="45" r="2" fill="var(--purple)" opacity="0.3"/>
-        <circle cx="125" cy="55" r="2" fill="var(--purple)" opacity="0.4"/>
-        <circle cx="250" cy="58" r="2.5" fill="var(--purple)" opacity="0.5"/>
-        <circle cx="375" cy="72" r="2.5" fill="var(--purple)" opacity="0.6"/>
-        <circle cx="500" cy="82" r="3.5" fill="var(--orange)"/>
+        <path d="M0 48 L42 52 L83 42 L125 58 L167 50 L208 54 L250 62 L292 58 L333 70 L375 78 L417 86 L458 92 L500 88 L500 130 L0 130Z" fill="url(#zG)">
+          <animate attributeName="opacity" from="0" to="1" dur="2s" fill="freeze"/>
+        </path>
+        <circle cx="500" cy="88" r="4" fill="var(--orange)" filter="url(#glow)">
+          <animate attributeName="r" values="3;5;3" dur="2s" repeatCount="indefinite"/>
+        </circle>
+        <circle cx="375" cy="78" r="2.5" fill="var(--purple)" opacity="0.5"/>
+        <circle cx="250" cy="62" r="2" fill="var(--purple)" opacity="0.4"/>
+        <circle cx="125" cy="58" r="2" fill="var(--purple)" opacity="0.3"/>
       </svg>
     </div>
     <div class="chart-labels">
@@ -434,17 +424,16 @@ body{
     </div>
   </div>
 
-  <!-- Profile / KPI Card -->
-  <div class="card card-purple fadein" style="display:flex;flex-direction:column;justify-content:space-between;">
+  <div class="card card-glow fadein" style="display:flex;flex-direction:column;justify-content:space-between;">
     <div>
-      <div style="display:flex;align-items:center;gap:12px;margin-bottom:16px;">
-        <div style="width:44px;height:44px;background:linear-gradient(135deg,var(--purple),#a78bfa);border-radius:14px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:18px;color:#fff;">W</div>
+      <div style="display:flex;align-items:center;gap:12px;margin-bottom:18px;">
+        <div style="width:46px;height:46px;background:linear-gradient(135deg,var(--purple),var(--purple2));border-radius:14px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:18px;color:#fff;box-shadow:0 4px 16px rgba(124,92,252,0.25);">W</div>
         <div>
           <div style="font-weight:700;font-size:15px;">Wayne</div>
           <div style="font-size:11px;color:var(--text-dim);">Macro Analyst</div>
         </div>
       </div>
-      <div style="font-size:11px;color:var(--text-faint);line-height:1.6;">
+      <div style="font-size:11px;color:var(--text-faint);line-height:1.7;">
         EUR/USD trading <strong style="color:var(--text);">below 200D SMA</strong>. Z-Score at -1.32 signals undervaluation vs historical mean. Speculative positioning remains crowded long EUR.
       </div>
     </div>
@@ -456,10 +445,11 @@ body{
   </div>
 </div>
 
+
 <!-- ═══ CFTC COT POSITIONING ═══ -->
 <div class="section"><div class="section-label">CFTC COT Positioning</div><div class="section-line"></div></div>
 <div class="grid g2">
-  <!-- EURO FX COT -->
+  <!-- EURO FX -->
   <div class="card chart-card fadein">
     <div class="chart-header">
       <div>
@@ -469,13 +459,11 @@ body{
       <div class="chart-label">Jun 30, 2026</div>
     </div>
     <div style="padding:4px 0 0;">
-      <!-- Non-Commercial -->
       <div class="cot-bar head">
         <div class="cot-bar-label">Non-Commercial</div>
         <div class="cot-bar-track"><div class="cot-bar-fill" style="width:90%;background:linear-gradient(90deg,rgba(124,92,252,0.3),rgba(124,92,252,0.7));"></div></div>
         <div class="cot-bar-val" style="color:var(--purple);">+229,885</div>
       </div>
-      <!-- Commercial -->
       <div class="cot-bar head">
         <div class="cot-bar-label">Commercial</div>
         <div class="cot-bar-track"><div class="cot-bar-fill" style="width:99%;background:linear-gradient(90deg,rgba(248,113,113,0.3),rgba(248,113,113,0.7));"></div></div>
@@ -483,25 +471,21 @@ body{
       </div>
       <hr class="cot-divider">
       <div class="cot-sub">TFF Breakdown</div>
-      <!-- Asset Manager -->
       <div class="cot-bar">
         <div class="cot-bar-label">Asset Manager</div>
         <div class="cot-bar-track"><div class="cot-bar-fill" style="width:100%;background:linear-gradient(90deg,rgba(52,211,153,0.3),rgba(52,211,153,0.6));"></div></div>
         <div class="cot-bar-val" style="color:var(--green);font-size:12px;">+255,158</div>
       </div>
-      <!-- Leveraged Funds -->
       <div class="cot-bar">
         <div class="cot-bar-label">Leveraged Funds</div>
         <div class="cot-bar-track"><div class="cot-bar-fill" style="width:13%;background:linear-gradient(90deg,rgba(248,113,113,0.3),rgba(248,113,113,0.5));"></div></div>
         <div class="cot-bar-val" style="color:var(--red);font-size:12px;">-32,644</div>
       </div>
-      <!-- Other Reportable -->
       <div class="cot-bar">
         <div class="cot-bar-label">Other Reportable</div>
         <div class="cot-bar-track"><div class="cot-bar-fill" style="width:3%;background:linear-gradient(90deg,rgba(52,211,153,0.3),rgba(52,211,153,0.5));"></div></div>
         <div class="cot-bar-val" style="color:var(--green);font-size:12px;">+7,371</div>
       </div>
-      <!-- Nonreportable -->
       <div class="cot-bar" style="margin-bottom:0;">
         <div class="cot-bar-label">Nonreportable</div>
         <div class="cot-bar-track"><div class="cot-bar-fill" style="width:9%;background:linear-gradient(90deg,rgba(52,211,153,0.3),rgba(52,211,153,0.5));"></div></div>
@@ -515,7 +499,7 @@ body{
     </div>
   </div>
 
-  <!-- USD INDEX COT -->
+  <!-- USD INDEX -->
   <div class="card chart-card fadein">
     <div class="chart-header">
       <div>
@@ -525,13 +509,11 @@ body{
       <div class="chart-label">Jul 7, 2026</div>
     </div>
     <div style="padding:4px 0 0;">
-      <!-- Non-Commercial -->
       <div class="cot-bar head">
         <div class="cot-bar-label">Non-Commercial</div>
         <div class="cot-bar-track"><div class="cot-bar-fill" style="width:82%;background:linear-gradient(90deg,rgba(34,211,238,0.3),rgba(34,211,238,0.7));"></div></div>
         <div class="cot-bar-val" style="color:var(--cyan);">+13,269</div>
       </div>
-      <!-- Commercial -->
       <div class="cot-bar head">
         <div class="cot-bar-label">Commercial</div>
         <div class="cot-bar-track"><div class="cot-bar-fill" style="width:99%;background:linear-gradient(90deg,rgba(248,113,113,0.3),rgba(248,113,113,0.7));"></div></div>
@@ -539,25 +521,21 @@ body{
       </div>
       <hr class="cot-divider">
       <div class="cot-sub">Position Detail</div>
-      <!-- NC Long -->
       <div class="cot-bar">
         <div class="cot-bar-label">NC Long</div>
         <div class="cot-bar-track"><div class="cot-bar-fill" style="width:100%;background:linear-gradient(90deg,rgba(52,211,153,0.3),rgba(52,211,153,0.6));"></div></div>
         <div class="cot-bar-val" style="color:var(--green);font-size:12px;">31,921</div>
       </div>
-      <!-- NC Short -->
       <div class="cot-bar">
         <div class="cot-bar-label">NC Short</div>
         <div class="cot-bar-track"><div class="cot-bar-fill" style="width:58%;background:linear-gradient(90deg,rgba(248,113,113,0.3),rgba(248,113,113,0.5));"></div></div>
         <div class="cot-bar-val" style="color:var(--red);font-size:12px;">18,652</div>
       </div>
-      <!-- NC Spreads -->
       <div class="cot-bar">
         <div class="cot-bar-label">Spreads</div>
         <div class="cot-bar-track"><div class="cot-bar-fill" style="width:5%;background:linear-gradient(90deg,rgba(124,92,252,0.3),rgba(124,92,252,0.5));"></div></div>
         <div class="cot-bar-val" style="color:var(--purple);font-size:12px;">1,610</div>
       </div>
-      <!-- Nonreportable -->
       <div class="cot-bar" style="margin-bottom:0;">
         <div class="cot-bar-label">Nonreportable</div>
         <div class="cot-bar-track"><div class="cot-bar-fill" style="width:14%;background:linear-gradient(90deg,rgba(52,211,153,0.3),rgba(52,211,153,0.5));"></div></div>
@@ -572,11 +550,10 @@ body{
   </div>
 </div>
 
-<!-- Methodology Note -->
-<div class="method-note fadein" style="margin-bottom:20px;">
-  <strong>Z-Score Methodology:</strong> Z = (Spot − 200D SMA) / StdDev(200D). Current: (1.1415 − 1.1646) / 0.0175 = <strong style="color:var(--orange);">-1.32</strong>.
-  Values below -2 signal extreme undervaluation; above +2 signal overextension. &nbsp;|&nbsp;
-  <strong>COT Data:</strong> EURO FX from CFTC TFF Report (CME, Jun 30). USD INDEX from CFTC Legacy Report (ICE, Jul 7). Non-Commercial = Speculative. Commercial = Hedgers.
+<!-- Method Note -->
+<div class="method-note fadein" style="margin-bottom:18px;margin-top:4px;">
+  <strong>Z-Score:</strong> Z = (Spot − 200D SMA) / StdDev(200D) = (1.1415 − 1.1646) / 0.0175 = <strong style="color:var(--orange);">-1.32</strong>. Below -2 = extreme undervaluation; above +2 = overextension. &nbsp;|&nbsp;
+  <strong>COT:</strong> EURO FX from CFTC TFF (CME, Jun 30). USD INDEX from CFTC Legacy (ICE, Jul 7). Non-Commercial = Speculative. Commercial = Hedgers.
 </div>
 
 <!-- ═══ EUROZONE ═══ -->
@@ -587,10 +564,10 @@ body{
     <div class="stat-value">-0.2%</div>
     <div class="stat-sub">QoQ. First contraction since Q4 2022. YoY at <strong>+0.8%</strong>, down from 1.3%.</div>
     <div class="spark">
-      <div class="sb" style="height:60%;background:var(--purple);opacity:0.2"></div>
-      <div class="sb" style="height:72%;background:var(--purple);opacity:0.3"></div>
-      <div class="sb" style="height:48%;background:var(--purple);opacity:0.4"></div>
-      <div class="sb" style="height:35%;background:var(--purple);opacity:0.5"></div>
+      <div class="sb" style="height:60%;background:var(--purple);opacity:0.15"></div>
+      <div class="sb" style="height:72%;background:var(--purple);opacity:0.25"></div>
+      <div class="sb" style="height:48%;background:var(--purple);opacity:0.35"></div>
+      <div class="sb" style="height:35%;background:var(--purple);opacity:0.45"></div>
       <div class="sb" style="height:8%;background:var(--red);opacity:0.7"></div>
     </div>
     <div class="badge b-dn">Contraction</div>
@@ -600,12 +577,12 @@ body{
     <div class="stat-value">2.8%</div>
     <div class="stat-sub">Jun flash, from <strong>3.2%</strong>. Energy <strong>+8.7%</strong></div>
     <div class="spark">
-      <div class="sb" style="height:42%;background:var(--orange);opacity:0.2"></div>
-      <div class="sb" style="height:48%;background:var(--orange);opacity:0.3"></div>
-      <div class="sb" style="height:55%;background:var(--orange);opacity:0.4"></div>
+      <div class="sb" style="height:42%;background:var(--orange);opacity:0.15"></div>
+      <div class="sb" style="height:48%;background:var(--orange);opacity:0.25"></div>
+      <div class="sb" style="height:55%;background:var(--orange);opacity:0.35"></div>
       <div class="sb" style="height:65%;background:var(--orange);opacity:0.5"></div>
       <div class="sb" style="height:78%;background:var(--red);opacity:0.6"></div>
-      <div class="sb" style="height:58%;background:var(--orange);opacity:0.8"></div>
+      <div class="sb" style="height:58%;background:var(--orange);opacity:0.7"></div>
     </div>
     <div class="badge b-dn">Easing</div>
   </div>
@@ -615,7 +592,7 @@ body{
     <div class="stat-sub">+25bp Jun. Deposit <strong>2.25%</strong>. Next <strong>Jul 24</strong>.</div>
     <div class="badge b-up">Hiked</div>
   </div>
-  <div class="card card-purple fadein">
+  <div class="card card-glow fadein">
     <div class="stat-label">Unemployment</div>
     <div class="stat-value">6.2%</div>
     <div class="stat-sub">Record low. <strong>10.99M</strong>. Youth <strong>14.7%</strong>.</div>
@@ -626,12 +603,12 @@ body{
     <div class="stat-value">50.0</div>
     <div class="stat-sub">Jun final, from <strong>48.5</strong>. IT, ES, IE led.</div>
     <div class="spark">
-      <div class="sb" style="height:78%;background:var(--green);opacity:0.2"></div>
-      <div class="sb" style="height:72%;background:var(--green);opacity:0.3"></div>
-      <div class="sb" style="height:65%;background:var(--green);opacity:0.4"></div>
-      <div class="sb" style="height:52%;background:var(--red);opacity:0.5"></div>
-      <div class="sb" style="height:45%;background:var(--red);opacity:0.6"></div>
-      <div class="sb" style="height:62%;background:var(--orange);opacity:0.8"></div>
+      <div class="sb" style="height:78%;background:var(--green);opacity:0.15"></div>
+      <div class="sb" style="height:72%;background:var(--green);opacity:0.25"></div>
+      <div class="sb" style="height:65%;background:var(--green);opacity:0.35"></div>
+      <div class="sb" style="height:52%;background:var(--red);opacity:0.45"></div>
+      <div class="sb" style="height:45%;background:var(--red);opacity:0.55"></div>
+      <div class="sb" style="height:62%;background:var(--orange);opacity:0.7"></div>
     </div>
     <div class="badge b-fl">Neutral</div>
   </div>
@@ -651,11 +628,11 @@ body{
     <div class="stat-value">+2.1%</div>
     <div class="stat-sub">Ann. QoQ (3rd est). From <strong>+0.5%</strong> Q4 '25.</div>
     <div class="spark">
-      <div class="sb" style="height:82%;background:var(--green);opacity:0.2"></div>
-      <div class="sb" style="height:68%;background:var(--green);opacity:0.3"></div>
-      <div class="sb" style="height:48%;background:var(--green);opacity:0.4"></div>
-      <div class="sb" style="height:28%;background:var(--orange);opacity:0.5"></div>
-      <div class="sb" style="height:75%;background:var(--green);opacity:0.8"></div>
+      <div class="sb" style="height:82%;background:var(--green);opacity:0.15"></div>
+      <div class="sb" style="height:68%;background:var(--green);opacity:0.25"></div>
+      <div class="sb" style="height:48%;background:var(--green);opacity:0.35"></div>
+      <div class="sb" style="height:28%;background:var(--orange);opacity:0.45"></div>
+      <div class="sb" style="height:75%;background:var(--green);opacity:0.7"></div>
     </div>
     <div class="badge b-up">Expansion</div>
   </div>
@@ -664,18 +641,18 @@ body{
     <div class="stat-value">4.2%</div>
     <div class="stat-sub">May. Energy <strong>+23.5%</strong>. Core <strong>2.8%</strong>.</div>
     <div class="spark">
-      <div class="sb" style="height:38%;background:var(--orange);opacity:0.2"></div>
-      <div class="sb" style="height:45%;background:var(--orange);opacity:0.3"></div>
-      <div class="sb" style="height:55%;background:var(--orange);opacity:0.4"></div>
+      <div class="sb" style="height:38%;background:var(--orange);opacity:0.15"></div>
+      <div class="sb" style="height:45%;background:var(--orange);opacity:0.25"></div>
+      <div class="sb" style="height:55%;background:var(--orange);opacity:0.35"></div>
       <div class="sb" style="height:68%;background:var(--red);opacity:0.5"></div>
-      <div class="sb" style="height:82%;background:var(--red);opacity:0.8"></div>
+      <div class="sb" style="height:82%;background:var(--red);opacity:0.7"></div>
     </div>
     <div class="badge b-dn">Accelerating</div>
   </div>
-  <div class="card card-purple g-wide fadein" style="display:flex;flex-direction:column;justify-content:space-between;">
+  <div class="card card-glow g-wide fadein" style="display:flex;flex-direction:column;justify-content:space-between;">
     <div>
       <div class="stat-label">Fed Funds Rate</div>
-      <div class="stat-value" style="font-size:36px;">3.50 – 3.75%</div>
+      <div class="stat-value" style="font-size:34px;">3.50 – 3.75%</div>
       <div class="stat-sub">Unchanged 4 meetings. Chair Warsh. PCE at <strong>3.6%</strong>. Next: <strong>Jul 29</strong>.</div>
     </div>
     <div class="kpi-row" style="margin-top:16px;">
@@ -695,12 +672,12 @@ body{
     <div class="stat-value">51.9</div>
     <div class="stat-sub">Mfg <strong>57.7</strong> (6Y high). Svc <strong>51.3</strong>.</div>
     <div class="spark">
-      <div class="sb" style="height:82%;background:var(--green);opacity:0.2"></div>
-      <div class="sb" style="height:70%;background:var(--green);opacity:0.3"></div>
-      <div class="sb" style="height:62%;background:var(--green);opacity:0.4"></div>
-      <div class="sb" style="height:58%;background:var(--green);opacity:0.5"></div>
-      <div class="sb" style="height:68%;background:var(--green);opacity:0.6"></div>
-      <div class="sb" style="height:75%;background:var(--green);opacity:0.8"></div>
+      <div class="sb" style="height:82%;background:var(--green);opacity:0.15"></div>
+      <div class="sb" style="height:70%;background:var(--green);opacity:0.25"></div>
+      <div class="sb" style="height:62%;background:var(--green);opacity:0.35"></div>
+      <div class="sb" style="height:58%;background:var(--green);opacity:0.45"></div>
+      <div class="sb" style="height:68%;background:var(--green);opacity:0.55"></div>
+      <div class="sb" style="height:75%;background:var(--green);opacity:0.7"></div>
     </div>
     <div class="badge b-up">Expanding</div>
   </div>
@@ -712,7 +689,7 @@ body{
   </div>
 </div>
 
-<!-- ═══ HEAD TO HEAD ═══ -->
+<!-- ═══ HEAD TO HEAD + CALENDAR ═══ -->
 <div class="section"><div class="section-label">Head-to-Head</div><div class="section-line"></div></div>
 <div class="grid g23">
   <div class="card fadein">
@@ -731,27 +708,66 @@ body{
     </table>
   </div>
 
+  <div class="card fadein" style="display:flex;flex-direction:column;">
+    <div class="chart-title" style="margin-bottom:14px;">Upcoming Events</div>
+    <div style="flex:1;">
+      <div class="cal-item">
+        <div class="cal-date"><div class="cal-day">14</div><div class="cal-mon">Jul</div></div>
+        <div class="cal-info">
+          <div class="cal-title">US CPI (June)</div>
+          <div class="cal-desc">Consensus 3.9% YoY · Core 2.7%</div>
+        </div>
+      </div>
+      <div class="cal-item">
+        <div class="cal-date"><div class="cal-day">24</div><div class="cal-mon">Jul</div></div>
+        <div class="cal-info">
+          <div class="cal-title">ECB Rate Decision</div>
+          <div class="cal-desc">Expected hold at 2.40% · Press conf 14:30 CET</div>
+        </div>
+      </div>
+      <div class="cal-item">
+        <div class="cal-date"><div class="cal-day">29</div><div class="cal-mon">Jul</div></div>
+        <div class="cal-info">
+          <div class="cal-title">FOMC Decision</div>
+          <div class="cal-desc">75% hold · 25% hike · Statement 14:00 ET</div>
+        </div>
+      </div>
+      <div class="cal-item">
+        <div class="cal-date"><div class="cal-day">31</div><div class="cal-mon">Jul</div></div>
+        <div class="cal-info">
+          <div class="cal-title">EZ GDP Flash (Q2)</div>
+          <div class="cal-desc">First estimate · Prior -0.2% QoQ</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Key Signals -->
+<div class="grid" style="grid-template-columns:1fr;">
   <div class="card fadein">
     <div class="chart-title" style="margin-bottom:14px;">Key Signals</div>
-    <div class="ins-item">
-      <div class="ins-dot" style="background:var(--red);"></div>
-      <div class="ins-text"><strong>Middle East conflict</strong> driving energy higher. US +23.5%, EZ +8.7%.</div>
-    </div>
-    <div class="ins-item">
-      <div class="ins-dot" style="background:var(--orange);"></div>
-      <div class="ins-text"><strong>Growth divergence:</strong> US +2.1% vs EZ -0.2%. Dollar supported.</div>
-    </div>
-    <div class="ins-item">
-      <div class="ins-dot" style="background:var(--green);"></div>
-      <div class="ins-text"><strong>EZ labor resilient</strong> at 6.2% despite contraction.</div>
-    </div>
-    <div class="ins-item">
-      <div class="ins-dot" style="background:var(--purple);"></div>
-      <div class="ins-text"><strong>COT positioning:</strong> Specs net long EUR +229K, net long DXY +13K. Crowded EUR long.</div>
-    </div>
-    <div class="ins-item" style="margin-bottom:0;">
-      <div class="ins-dot" style="background:var(--cyan);"></div>
-      <div class="ins-text"><strong>Calendar:</strong> CPI Jul 14 · ECB Jul 24 · Fed Jul 29</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px 24px;">
+      <div class="ins-item">
+        <div class="ins-dot" style="background:var(--red);"></div>
+        <div class="ins-text"><strong>Middle East conflict</strong> driving energy higher. US +23.5%, EZ +8.7%.</div>
+      </div>
+      <div class="ins-item">
+        <div class="ins-dot" style="background:var(--orange);"></div>
+        <div class="ins-text"><strong>Growth divergence:</strong> US +2.1% vs EZ -0.2%. Dollar supported.</div>
+      </div>
+      <div class="ins-item">
+        <div class="ins-dot" style="background:var(--green);"></div>
+        <div class="ins-text"><strong>EZ labor resilient</strong> at 6.2% record low despite contraction.</div>
+      </div>
+      <div class="ins-item">
+        <div class="ins-dot" style="background:var(--purple);"></div>
+        <div class="ins-text"><strong>COT positioning:</strong> Specs net long EUR +229K, net long DXY +13K. Crowded EUR long.</div>
+      </div>
+      <div class="ins-item" style="margin-bottom:0;">
+        <div class="ins-dot" style="background:var(--orange);"></div>
+        <div class="ins-text"><strong>Z-Score at -1.32:</strong> EUR/USD below mean but not extreme. Watch for mean reversion above -1.0.</div>
+      </div>
     </div>
   </div>
 </div>
@@ -761,18 +777,18 @@ body{
   Eurostat · ECB · BLS · BEA · Federal Reserve · S&P Global · CFTC.gov · Jul 11, 2026
 </footer>
 
-</div><!-- end .main -->
+</div>
 
 <script>
 document.addEventListener('DOMContentLoaded',()=>{
   const obs=new IntersectionObserver(entries=>{
     entries.forEach((e,i)=>{
       if(e.isIntersecting){
-        setTimeout(()=>e.target.classList.add('show'),i*60);
+        setTimeout(()=>e.target.classList.add('show'),i*80);
         obs.unobserve(e.target);
       }
     });
-  },{threshold:0.08});
+  },{threshold:0.06});
   document.querySelectorAll('.fadein').forEach(el=>obs.observe(el));
 });
 </script>
