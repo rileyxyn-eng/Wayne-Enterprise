@@ -327,7 +327,13 @@ body{
 
 <!-- SIDEBAR -->
 <aside class="sidebar">
-  <div class="sidebar-logo">W</div>
+  <div class="sidebar-logo" style="background:transparent;box-shadow:none;overflow:visible;">
+    <svg viewBox="0 0 40 28" width="34" height="24" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M20 28 C20 28 12 18 4 12 C0 9.5 -1 6 2 3 C5 0 9 1 12 4 C15 7 18 14 20 18 C22 14 25 7 28 4 C31 1 35 0 38 3 C41 6 40 9.5 36 12 C28 18 20 28 20 28Z" fill="white"/>
+      <path d="M20 28 C20 28 12 18 4 12 C0 9.5 -1 6 2 3 C5 0 9 1 12 4 C15 7 18 14 20 18 C22 14 25 7 28 4 C31 1 35 0 38 3 C41 6 40 9.5 36 12 C28 18 20 28 20 28Z" fill="url(#logoShine)" opacity="0.3"/>
+      <defs><linearGradient id="logoShine" x1="0" y1="0" x2="40" y2="28"><stop offset="0%" stop-color="white"/><stop offset="100%" stop-color="transparent"/></linearGradient></defs>
+    </svg>
+  </div>
 </aside>
 
 <!-- MAIN -->
@@ -427,7 +433,9 @@ body{
   <div class="card card-glow fadein" style="display:flex;flex-direction:column;justify-content:space-between;">
     <div>
       <div style="display:flex;align-items:center;gap:12px;margin-bottom:18px;">
-        <div style="width:46px;height:46px;background:linear-gradient(135deg,var(--purple),var(--purple2));border-radius:14px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:18px;color:#fff;box-shadow:0 4px 16px rgba(124,92,252,0.25);">W</div>
+        <div style="width:46px;height:46px;background:linear-gradient(135deg,var(--purple),var(--purple2));border-radius:14px;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 16px rgba(124,92,252,0.25);">
+          <svg viewBox="0 0 40 28" width="26" height="18" fill="none"><path d="M20 28 C20 28 12 18 4 12 C0 9.5 -1 6 2 3 C5 0 9 1 12 4 C15 7 18 14 20 18 C22 14 25 7 28 4 C31 1 35 0 38 3 C41 6 40 9.5 36 12 C28 18 20 28 20 28Z" fill="white"/></svg>
+        </div>
         <div>
           <div style="font-weight:700;font-size:15px;">Wayne</div>
           <div style="font-size:11px;color:var(--text-dim);">Macro Analyst</div>
